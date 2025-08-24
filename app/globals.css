@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body { @apply bg-coal-900 text-white; }
+.container { @apply max-w-[1200px] mx-auto px-4; }
+a { @apply transition; }
+:focus-visible { outline: 2px solid #7c3eff; outline-offset: 2px; }
+
+/*
+ * Custom floating animation for the realisations gallery. Each image card
+ * will gently bob up and down to create a sense of movement. We use
+ * `translateY` to shift the element vertically. Additional classes can
+ * set different animation delays inline for variety.
+ */
+@keyframes floatY {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.animate-float {
+  animation: floatY 6s ease-in-out infinite;
+}
